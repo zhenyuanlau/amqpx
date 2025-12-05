@@ -43,7 +43,7 @@ defmodule Amqpx.Helper do
   def consumers_supervisor_configuration(handlers_conf) do
     handlers_conf
     |> Enum.flat_map(&duplicate_concurrent_consumers/1)
-    |> Enum.map(&Supervisor.child_spec({Amqpx.Gen.Consumer, &1}, id: UUID.uuid1()))
+    |> Enum.map(&Supervisor.child_spec({Amqpx.Gen.Consumer, &1}, id: Uniq.UUID.uuid1()))
   end
 
   @spec producer_supervisor_configuration(producer_conf :: map) :: module_spec
